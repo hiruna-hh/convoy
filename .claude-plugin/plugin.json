@@ -1,7 +1,7 @@
 {
   "name": "convoy",
   "displayName": "Convoy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Convoy: an artifact-driven multi-agent SDLC framework. Context maintenance and a registry-driven tactical pipeline (requirement analysis, architect, systems analyst, coder, manual tester) with change-request and defect-resolution loops.",
   "author": {
     "name": "Convoy Maintainers"

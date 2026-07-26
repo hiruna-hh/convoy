@@ -4,16 +4,44 @@ Convoy is an artifact-driven, multi-agent SDLC framework for Claude Code. Every 
 
 ## Install
 
+### Plugin installation
+
 ```
 /plugin marketplace add hiruna-hh/convoy
 /plugin install convoy
 ```
 
-If you don't have marketplace access, clone this repository and run the fallback installer instead:
+### Fallback installer script
 
+If you don't have marketplace access, run the fallback installer instead. It clones this repo into a temporary folder, vendors the skills into your target project's `.claude/skills/`, then cleans up — no manual clone or cleanup needed. Replace the `--repo` path with your project's path before running.
+
+`setup.sh` is a bash script, so on Windows it needs Git Bash (ships with Git for Windows) even when launched from PowerShell or cmd.
+
+#### PowerShell
+
+```powershell
+$tmp = Join-Path $env:TEMP ([guid]::NewGuid())
+git clone --quiet https://github.com/hiruna-hh/convoy $tmp
+bash "$tmp/setup.sh" --repo "C:\path\to\your\project"
+Remove-Item -Recurse -Force $tmp
 ```
-git clone https://github.com/hiruna-hh/convoy
-./setup.sh --repo /path/to/your/project
+
+#### cmd.exe
+
+```cmd
+set "CONVOY_TMP=%TEMP%\convoy-install-%RANDOM%"
+git clone --quiet https://github.com/hiruna-hh/convoy "%CONVOY_TMP%"
+bash "%CONVOY_TMP%\setup.sh" --repo "C:\path\to\your\project"
+rmdir /s /q "%CONVOY_TMP%"
+```
+
+#### Git Bash / macOS / Linux
+
+```bash
+tmp=$(mktemp -d)
+git clone --quiet https://github.com/hiruna-hh/convoy "$tmp"
+"$tmp/setup.sh" --repo "/path/to/your/project"
+rm -rf "$tmp"
 ```
 
 ## Quickstart
