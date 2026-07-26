@@ -9,7 +9,8 @@
       "source": {
         "source": "github",
         "repo": "hiruna-hh/convoy",
-        "ref": "v0.1.2"
+        "ref": "v0.1.2",
+        "sha": "eb496384c4633b16c0afdc4b81146fce7509dc0c"
       },
       "description": "Convoy: an artifact-driven multi-agent SDLC framework. Context maintenance and a registry-driven tactical pipeline (requirement analysis, architect, systems analyst, coder, manual tester) with change-request and defect-resolution loops.",
       "version": "0.1.2",
